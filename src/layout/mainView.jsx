@@ -8,10 +8,11 @@ const PAGES = {
 };
 
 export function MainView( { activePage }) {
-    const Page = PAGES[activePage] ?? Calendar;
+    const Page = PAGES[activePage] ?? Home;
 
     return (
         <main className="main-view">
+            <div className='main-page-header'></div>
             <Page />
         </main>
     )

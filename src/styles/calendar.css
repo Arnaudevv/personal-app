@@ -1,5 +1,208 @@
 .calendar-view {
+    flex: 1;
+    /* margin: 25px; */
+    box-sizing: border-box;
+    /* border: 1px solid red; */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* background-color: rgba(0, 0, 255, 0.118); */
+}
+
+
+/* ---------------------- CALENDAR HEADER ---------------------- */
+
+.calendar-header {
+    /* border: 1px solid rgba(102, 102, 102, 0.259); */
     width: 100%;
+    box-sizing: border-box;
+    /* padding: 12px 14px; */
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.calendar-header-top-side {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.calendar-tittle {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    color: white;
+    font-size: 17px;
+}
+
+.calendar-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 250px;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 6px 0 10px;
+    border: 1px solid rgba(102, 102, 102, 0.259);
+    border-radius: 7px;
+    /* background: rgba(255, 255, 255, 0.02); */
+    color: rgba(255, 255, 255, 0.45);
+    cursor: text;
+    transition: all 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.calendar-search-bar:focus-within {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.calendar-search-bar svg { flex-shrink: 0; }
+
+.calendar-search-bar input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    padding: 0;
+    font-family: var(--font-main);
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+    transition: all 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.calendar-search-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.calendar-search-bar:focus-within input {
+    color: white;
+}
+
+.calendar-search-bar kbd {
+    padding: 2px 6px;
+    border: 1px solid rgba(102, 102, 102, 0.4);
+    border-radius: 4px;
+    font-family: var(--font-main);
+    font-size: 10px;
+}
+
+
+/* ----------- calendar task filters --------------- */
+.calendar-filters {
+    border: 1px solid rgba(102, 102, 102, 0.259);
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+    width: fit-content;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.calendar-filter-btn {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    box-shadow: none;
+    font-family: var(--font-main);
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: color 200ms ease, background 200ms ease;
+}
+
+.calendar-filter-btn:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.calendar-filter-btn.selected {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+
+/* ---------------------- CALENDAR ---------------------- */
+.calendar-content {
+    flex: 1;
+    border-radius: 10px;
+    border: 1px solid rgba(102, 102, 102, 0.259);
+}
+
+.calendar-head-display {
+    width: 100%;
+    height: 70px;
+    border-bottom: 1px solid rgba(102, 102, 102, 0.259);
+}
+
+/* --------------- CALENDAR HEAD DISPLAY --------------- */
+.calendar-head-display-today {
     height: 100%;
-    background-color: rgba(0, 0, 255, 0.118);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.today-badge {
+    width: 60px;
+    height: 46px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgba(102, 102, 102, 0.35);
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.today-badge-month {
+    width: 100%;
+    padding: 3px 0 2px;
+    text-align: center;
+    font-family: var(--font-main);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(102, 102, 102, 0.35);
+    border-radius: 5px;
+}
+
+.today-badge-day {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-main);
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+}
+
+.today-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.today-info-title {
+    margin: 0;
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+}
+
+.today-info-range {
+    margin: 0;
+    font-family: var(--font-main);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
 }

@@ -9,9 +9,9 @@ const GROUPS = [
         title: "GENERAL",
         features: [
             { id: "home", label: "Home", Icon: LayoutDashboard },
+            { id: "calendar", label: "Calendar", Icon: Calendar },
             { id: "projects", label: "Projects", Icon: Server },
             { id: "documents", label: "Documents", Icon: FileText },
-            { id: "calendar", label: "Calendar", Icon: Calendar },
         ],
     },
     {
